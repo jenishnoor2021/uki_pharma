@@ -134,7 +134,7 @@
                                     </div>
 
                                     <div class="form-group col-md-6 mb-4">
-                                        <input type="text" name="batch" class="form-control" id="batch" placeholder="Batch Number" required>
+                                        <input type="text" name="batch" class="form-control" id="batch" placeholder="Batch Number / Expire Date" required>
                                         <div class="help-block with-errors"></div>
                                     </div>
 

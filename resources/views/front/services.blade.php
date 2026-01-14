@@ -72,7 +72,7 @@
                         <div class="service-body-header">
                             <!-- Service Readmore Button Start -->
                             <div class="service-readmore-btn">
-                                <a href="{{URL::to('/mia')}}"><img src="{{ asset('front_assets/{{ asset('front_assets/images/arrow-white.svg') }}') }}" alt="" loading="lazy"></a>
+                                <a href="{{URL::to('/mia')}}"><img src="{{ asset('front_assets/images/arrow-white.svg') }}" alt="" loading="lazy"></a>
                             </div>
                             <!-- Service Readmore Button End -->
                         </div>

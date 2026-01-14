@@ -76,10 +76,10 @@
                                         <div class="help-block with-errors"></div>
                                     </div>
 
-                                    <div class="form-group col-12 mb-4">
+                                    <!-- <div class="form-group col-12 mb-4">
                                         <input type="text" name="qualification" class="form-control" id="qualification" placeholder="Qualification" required>
                                         <div class="help-block with-errors"></div>
-                                    </div>
+                                    </div> -->
 
                                     <div class="form-group col-12 mb-4">
                                         <label for="file" class="form-label" style="color: #fff;">Upload Your Resume</label>

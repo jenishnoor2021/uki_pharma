@@ -221,7 +221,7 @@ class AdminController extends Controller
             'lname' => 'required',
             'email' => 'required',
             'contact' => 'required',
-            'qualification' => 'required',
+            // 'qualification' => 'required',
             'file' => 'required',
             'message' => 'required',
         ]);
