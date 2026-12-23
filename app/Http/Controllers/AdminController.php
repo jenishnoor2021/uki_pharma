@@ -10,6 +10,7 @@ use App\Models\Company;
 use App\Models\Contact;
 use App\Models\Enquiries;
 use App\Models\Gallery;
+use App\Mail\MedicalEnquiryMail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Validation\Rule;
@@ -17,6 +18,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Redirect;
 
@@ -278,7 +280,21 @@ class AdminController extends Controller
 
         $input = $request->except(['website']);
 
-        Enquiries::create($input);
+        $enquiry = Enquiries::create($input);
+
+        $recipients = [
+            'pv@ukipmd.co.uk',
+            'admin@ukipmd.co.uk',
+            'ahilan@ukipmd.co.uk',
+            'paresh@ukipmd.co.uk',
+            'qa@ukipmd.co.uk',
+        ];
+
+        try {
+            Mail::to($recipients)->send(new MedicalEnquiryMail($enquiry));
+        } catch (Exception $e) {
+            Log::error('Medical enquiry email failed to send: ' . $e->getMessage());
+        }
 
         return redirect()->back()->with("success", "Mediacl enquiries sent successfully!");
     }
